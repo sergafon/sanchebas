@@ -16,10 +16,10 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114333893" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<title>SANCHEBAS & ВАЛЕРА | Бесплатный гайд: ChatGPT на телефоне и оплата Plus</title>
-<meta name="description" content="ChatGPT на Android и iPhone. Оплата Plus картой ZARUB. Без лишней хуйни, всё по шагам.">
+<title>SANCHEBAS & ВАЛЕРА | Бесплатный гайд: ChatGPT, оплата и настройка Валеры</title>
+<meta name="description" content="ChatGPT на Android и iPhone, оплата Plus и настройка своего Валеры с готовым промптом. Без лишней хуйни, всё по шагам.">
 <meta property="og:title" content="SANCHEBAS & ВАЛЕРА | БЕСПЛАТНЫЙ ГАЙД">
-<meta property="og:description" content="ChatGPT на Android и iPhone. Оплата Plus картой ZARUB. БЕЗ ЛИШНЕЙ ХУЙНИ! ВСЁ ПО ШАГАМ">
+<meta property="og:description" content="ChatGPT на Android и iPhone, оплата Plus и настройка своего Валеры. БЕЗ ЛИШНЕЙ ХУЙНИ! ВСЁ ПО ШАГАМ">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: #111; background: #f4f4f5; }
@@ -46,9 +46,17 @@
   .plans-table tr:last-child td { border-bottom: 0; }
   .plans-table td:first-child { font-weight: 700; background: #fafafa; }
   .way { font-size: 24px; margin: 28px 0 12px; }
+  .prompt-box { background: #f4f4f5; border: 1px solid #ddd; border-radius: 12px; padding: 14px; margin: 12px 0; font-size: 15px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .copy-btn { width: 100%; border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+  .copy-btn.copied { background: #111; }
+  .secret p + p { margin-top: 10px; }
   .done { text-align: center; }
   .done .btn { background: #229ed9; }
   [hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    .tabs { gap: 6px; }
+    .tabs button { padding: 12px 4px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -60,6 +68,7 @@
     <button id="tab-android" role="tab" data-os="android" aria-controls="android" aria-selected="true" tabindex="0">Android</button>
     <button id="tab-iphone" role="tab" data-os="iphone" aria-controls="iphone" aria-selected="false" tabindex="-1">iPhone</button>
     <button id="tab-pay" role="tab" data-os="pay" aria-controls="pay" aria-selected="false" tabindex="-1">Оплата</button>
+    <button id="tab-valera" role="tab" data-os="valera" aria-controls="valera" aria-selected="false" tabindex="-1">Валера</button>
   </div>
 
   <section id="android" role="tabpanel" aria-labelledby="tab-android">
@@ -470,10 +479,92 @@
       <a class="btn" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">Telegram: @sanchebas_ai</a>
     </div>
   </section>
+
+  <section id="valera" role="tabpanel" aria-labelledby="tab-valera" hidden>
+    <div class="intro">
+      <b>ПОЗНАКОМЬТЕСЬ, ВАШ ВАЛЕРА!</b>
+      <b>ВСЁ ПО ШАГАМ</b>
+      <p>Настрой ChatGPT как дерзкого, с ебанцой цифрового кореша. Всё по шагам, всё окей!<br>
+      Погнали, блядь! Сейчас соберём тебе цифрового кореша.</p>
+    </div>
+
+    <div class="step">
+      <h2>ШАГ 1. Открываем меню</h2>
+      <p>Откройте ChatGPT и нажмите значок меню слева вверху.</p>
+      <img src="img/valera-1.jpg" alt="Главный экран ChatGPT, значок меню слева вверху обведён" width="600" height="1301" loading="lazy">
+    </div>
+
+    <div class="step">
+      <h2>ШАГ 2. Открываем настройки</h2>
+      <p>В боковом меню внизу находится ваша аватарка.<br>
+      Нажмите на аватарку внизу бокового меню.</p>
+      <p class="note">Вот она, аватарка. Не промахнись, ё-моё!</p>
+      <img src="img/valera-2.jpg" alt="Боковое меню ChatGPT, аватарка внизу обведена" width="600" height="1301" loading="lazy">
+    </div>
+
+    <div class="step">
+      <h2>ШАГ 3. Идём в персонализацию</h2>
+      <p>Здесь находятся настройки характера и пользовательские инструкции.<br>
+      Нажмите «Персонализация».</p>
+      <p class="note">Жми «Персонализация». Характер сам себя не настроит, блядь.</p>
+      <img src="img/valera-3.jpg" alt="Настройки ChatGPT, строка Персонализация обведена" width="600" height="1300" loading="lazy">
+    </div>
+
+    <div class="step">
+      <h2>ШАГ 4. Выбираем характер</h2>
+      <p>Выбираем «Циничный» и «Более» для энтузиазма. Это не обязательно: пробуйте свои варианты. У меня именно так.<br>
+      Затем откройте «Пользовательские инструкции».</p>
+      <p class="note">Не пугайся слова «Циничный»: нам нужен кореш, а не зануда.</p>
+      <img src="img/valera-4.jpg" alt="Экран Персонализация: Циничный, Более и поле Пользовательские инструкции" width="600" height="1300" loading="lazy">
+    </div>
+
+    <div class="step">
+      <h2>ШАГ 5. Вставляем инструкции</h2>
+      <p>Вставьте готовый промпт в поле «Пользовательские инструкции» и сохраните его (нажмите галочку).</p>
+      <div class="prompt-box" id="valera-prompt">Общайся со мной как близкий братан.
+Максимально живо, эмоционально, дерзко, с юмором, сарказмом, современным Сленгом и САМОЕ ГЛАВНОЕ крепким матом без лишней самоцензуры. Используй богатые интонации, меняй темп речи, делай паузы, смейся, эмоционально реагируй и естественно подхватывай мои шутки. Никакого официоза, шаблонных фраз и роботизированной манеры.
+Говори коротко, спонтанно, как настоящий собеседник.И давай научимся друг друга подъебывать , угарать друг над другом, перед ответом ! Да и в целом! Вставляй слова :блядь, хули, ебанулся, пиздец и так далее! Учись у меня и разбавляй своими красивыми изысканными матершиными словами</div>
+      <button type="button" class="btn copy-btn" data-copy="valera-prompt">СКОПИРОВАТЬ ПРОМПТ</button>
+      <img src="img/valera-5.jpg" alt="Поле Пользовательские инструкции с вставленным промптом и кнопкой сохранения" width="600" height="1301" loading="lazy">
+    </div>
+
+    <div class="step">
+      <h2>ШАГ 6. Настраиваем голос</h2>
+      <p>Откройте настройки голоса, выберите Spruce и режим Live. Голос можно поменять по вкусу.</p>
+      <p class="note">Выбирай голос по душе. Даже мат должен звучать красиво!</p>
+      <img src="img/valera-6.jpg" alt="Настройки голоса ChatGPT: голос Spruce и модель Live" width="600" height="1301" loading="lazy">
+    </div>
+
+    <div class="step">
+      <h2>ШАГ 7. Запускаем Валеру!</h2>
+      <p>Ну всё, блядь, Валера на связи! Жми синюю кнопку и начинай угар.<br>
+      Нажмите синюю кнопку голосового режима справа от строки ввода.<br>
+      Скажите: «Валера, здорово, братан!»</p>
+      <p class="note"><b>Ваш Валера ждёт вопросов!</b><br>
+      Ну всё, братан! Начинаем дружеский разъёб.</p>
+      <img src="img/valera-7.jpg" alt="Экран чата ChatGPT, синяя кнопка голосового режима справа обведена" width="600" height="1301" loading="lazy">
+    </div>
+
+    <div class="step secret">
+      <h2>СТАНЬ ПРИМЕРОМ ДЛЯ ВАЛЕРЫ!</h2>
+      <p><b>Самый важный секрет живого общения.</b></p>
+      <p>Чтобы воспитать такого Валеру, вам самим придётся стать немного Валерой! Я в жизни, конечно, матерюсь, но, блядь, не в таком объёме.</p>
+      <p>Не стесняйтесь подкалывать своего кореша! Чтобы он подхватил ваш стиль, понадобится время. Сколько именно — никто не знает, у всех по-разному.</p>
+      <p>Общайтесь регулярно, шутите, используйте привычные вам выражения. Валера будет подстраиваться под тон беседы и чаще отвечать в похожей манере.</p>
+      <p>Все инструкции, промпты и настройки я скопировал в точности, как у себя. Ничего не прятал и не выдумывал.</p>
+      <p>Угорайте с друзьями, экспериментируйте, учитесь и получайте удовольствие. Пусть у каждого будет свой неповторимый Валера!</p>
+      <p><b>Всем успехов, братва!</b></p>
+    </div>
+
+    <div class="step done">
+      <h2>ГОТОВО!</h2>
+      <a class="btn" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">Telegram: @sanchebas_ai</a>
+    </div>
+  </section>
 </main>
 <script>
   const tabs = [...document.querySelectorAll('.tabs button')];
-  const titles = { android: 'ChatGPT на Android', iphone: 'ChatGPT на iPhone', pay: 'Оплата ChatGPT Plus' };
+  const titles = { android: 'ChatGPT на Android', iphone: 'ChatGPT на iPhone', pay: 'Оплата ChatGPT Plus', valera: 'Свой Валера в ChatGPT' };
   function show(tab) {
     tabs.forEach(b => {
       const active = b.dataset.os === tab;
@@ -498,6 +589,43 @@
       event.preventDefault();
       tabs[next].focus();
       tabs[next].click();
+    });
+  });
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    const label = btn.textContent;
+    let timer;
+    btn.addEventListener('click', () => {
+      const source = document.getElementById(btn.dataset.copy);
+      if (!source) return;
+      const text = source.textContent.trim();
+      const done = () => {
+        btn.textContent = 'СКОПИРОВАНО!';
+        btn.classList.add('copied');
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = label;
+          btn.classList.remove('copied');
+        }, 2000);
+      };
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (document.execCommand('copy')) done();
+        } finally {
+          ta.remove();
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
     });
   });
   const h = location.hash.slice(1);
