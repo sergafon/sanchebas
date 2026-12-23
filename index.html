@@ -3,680 +3,1104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114333893', 'ym');
-
-    ym(114333893, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+<script>
+(function(){var r=function(){var h=location.hash;if(h==='#android'||h==='#iphone'||h==='#pay'||h==='#valera'||h==='#prompts'){location.replace('./guide/'+location.search+h);}};r();window.addEventListener('hashchange',r);})();
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114333893" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-<title>SANCHEBAS & ВАЛЕРА | Бесплатный гайд: ChatGPT, оплата, Валера и промпты</title>
-<meta name="description" content="ChatGPT на Android и iPhone, оплата Plus, настройка своего Валеры и шпаргалка рабочих промптов. Без лишней хуйни, всё по шагам.">
-<meta property="og:title" content="SANCHEBAS & ВАЛЕРА | БЕСПЛАТНЫЙ ГАЙД">
-<meta property="og:description" content="ChatGPT на Android и iPhone, оплата Plus, настройка своего Валеры и шпаргалка промптов. БЕЗ ЛИШНЕЙ ХУЙНИ! ВСЁ ПО ШАГАМ">
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114333893','ym');
+ym(114333893,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+</script>
+<title>Sanchebas &amp; GPT Валера — Telegram и бесплатный гайд</title>
+<meta name="description" content="ChatGPT простыми словами: установка на iPhone и Android, оплата Plus, настройка своего Валеры и 6 рабочих промптов недели.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23229ed9'/%3E%3Cstop offset='1' stop-color='%230e6b9c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='18' font-weight='700' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanchebas &amp; GPT Валера">
+<meta property="og:title" content="Sanchebas &amp; GPT Валера — Telegram и бесплатный гайд">
+<meta property="og:description" content="Установка ChatGPT на телефон, оплата подписки Plus, настройка голосового напарника и шпаргалка рабочих промптов.">
+<meta property="og:url" content="https://sanchebas.com/">
+<meta property="og:image" content="https://sanchebas.com/img/valera-avatar.jpg">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: #111; background: #f4f4f5; }
-  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
-  .label { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #666; }
-  h1 { font-size: 30px; line-height: 1.15; margin: 6px 0 16px; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
-  .tabs button { flex: 1; padding: 14px 10px; font: inherit; font-weight: 700; border: 2px solid #111; border-radius: 12px; background: #fff; color: #111; cursor: pointer; }
-  .tabs button[aria-selected="true"] { background: #111; color: #fff; }
-  .intro { background: #111; color: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-  .intro b { display: block; font-size: 20px; }
-  .step { background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-  .step h2 { font-size: 20px; margin: 0 0 10px; }
-  .step p { margin: 0; }
-  .note { margin-top: 10px !important; padding: 10px 12px; background: #fff7d6; border-radius: 10px; font-size: 15px; }
-  .btn { display: block; margin: 10px 0; padding: 14px; text-align: center; font-weight: 800; color: #fff; background: #10a37f; border-radius: 12px; text-decoration: none; }
-  .step .caption { margin: -4px 0 10px; font-size: 13px; color: #666; text-align: center; }
-  .step img { display: block; width: 100%; max-width: 300px; height: auto; margin: 14px auto 0; border-radius: 14px; border: 1px solid #ddd; }
-  .plans-table-wrap { overflow-x: auto; margin: 14px 0 10px; border: 1px solid #ddd; border-radius: 12px; }
-  .plans-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
-  .plans-table th, .plans-table td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid #e5e5e5; }
-  .plans-table th { background: #111; color: #fff; font-size: 13px; }
-  .plans-table th:not(:first-child), .plans-table td:not(:first-child) { text-align: center; }
-  .plans-table tr:last-child td { border-bottom: 0; }
-  .plans-table td:first-child { font-weight: 700; background: #fafafa; }
-  .way { font-size: 24px; margin: 28px 0 12px; }
-  .prompt-box { background: #f4f4f5; border: 1px solid #ddd; border-radius: 12px; padding: 14px; margin: 12px 0; font-size: 15px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
-  .copy-btn { width: 100%; border: 0; font: inherit; font-weight: 800; cursor: pointer; }
-  .copy-btn.copied { background: #111; }
-  .secret p + p { margin-top: 10px; }
-  .done { text-align: center; }
-  .done .btn { background: #229ed9; }
-  .note a { color: #111; font-weight: 700; }
-  section[role="tabpanel"] { scroll-margin-top: 240px; }
-  [hidden] { display: none !important; }
-  @media (max-width: 540px) {
-    .tabs { flex-wrap: wrap; gap: 6px; }
-    .tabs button { flex: 1 1 30%; padding: 12px 6px; font-size: 14px; }
+  :root {
+    color-scheme: dark;
+    --bg: #050608;
+    --surface-1: #0d1017;
+    --surface-2: #131722;
+    --surface-3: #181d2b;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --text: #f3f5f8;
+    --text-muted: #98a2b3;
+    --text-dim: #667085;
+    --tg: #229ed9;
+    --tg-light: #38bdf8;
+    --green: #34d399;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    position: relative;
+    background-image:
+      radial-gradient(ellipse 75% 42% at 50% -6%, rgba(34, 158, 217, 0.22) 0%, rgba(56, 189, 248, 0.07) 42%, transparent 74%),
+      radial-gradient(ellipse 40% 30% at 82% 8%, rgba(56, 189, 248, 0.11) 0%, transparent 70%);
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--tg-light);
+    outline-offset: 2px;
+  }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 10%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 10%, transparent 80%);
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 24px 56px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    background: rgba(13, 16, 23, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    box-shadow: var(--highlight);
+    border-radius: 14px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    touch-action: manipulation;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #229ed9 0%, #0e6b9c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 16px rgba(34, 158, 217, 0.35);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mono-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono-pill--link {
+    color: var(--text);
+    transition: border-color 0.15s ease, background 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .mono-pill--link:hover {
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    box-shadow: var(--highlight);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .card--hero {
+    grid-column: span 7;
+    padding: 36px 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 468px;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 158, 217, 0.14) 0%, transparent 52%),
+      linear-gradient(180deg, #10141e 0%, #0c0f16 100%);
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(34, 158, 217, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    font-size: 12px;
+    font-weight: 500;
+    color: #bae6fd;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2), 0 0 10px rgba(52, 211, 153, 0.8);
+    flex-shrink: 0;
+  }
+
+  .hero-title {
+    margin: 0 0 16px;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    background: linear-gradient(180deg, #ffffff 15%, #b8c4d9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-lead {
+    margin: 0 0 28px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 500px;
+  }
+
+  .hero-lead strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .cta-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+    touch-action: manipulation;
+    transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .btn--primary {
+    flex: 1 1 260px;
+    color: #fff;
+    background: linear-gradient(180deg, #29a8e4 0%, #1d8ec4 100%);
+    border-color: rgba(125, 211, 252, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 10px 28px -8px rgba(34, 158, 217, 0.55);
+  }
+
+  .btn--primary:hover {
+    filter: brightness(1.06);
+  }
+
+  .btn--secondary {
+    flex: 0 1 auto;
+    color: var(--text);
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+    box-shadow: var(--highlight);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .btn--secondary:hover {
+    background: var(--surface-3);
+  }
+
+  .btn--secondary.is-copied {
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+  }
+
+  .ig-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .ig-hint-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ig-hint strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .card--portrait {
+    grid-column: span 5;
+    min-height: 468px;
+    background: #090b10;
+    position: relative;
+  }
+
+  .portrait-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 54% 16%;
+    display: block;
+  }
+
+  .portrait-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(5, 6, 8, 0.42) 0%, rgba(5, 6, 8, 0.02) 30%, rgba(5, 6, 8, 0.25) 58%, rgba(5, 6, 8, 0.94) 100%);
+    pointer-events: none;
+  }
+
+  .portrait-top {
+    position: relative;
+    z-index: 2;
+    padding: 18px 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .glass-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(5, 6, 8, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #e2e8f0;
+  }
+
+  .portrait-bubble {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(13, 16, 23, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .bubble-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .bubble-name {
+    font-weight: 600;
+    color: var(--tg-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bubble-time {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .bubble-text {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: #e5e9f0;
+  }
+
+  .card--tile {
+    grid-column: span 3;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 192px;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, #111520 0%, #0d1017 100%);
+    touch-action: manipulation;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  }
+
+  .card--tile:hover {
+    border-color: rgba(56, 189, 248, 0.3);
+    background: linear-gradient(180deg, #151a27 0%, #0f131c 100%);
+    transform: translateY(-1px);
+  }
+
+  .tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .tile-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--highlight);
+    display: grid;
+    place-items: center;
+    color: var(--tg-light);
+  }
+
+  .tile-code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .tile-title {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .tile-sub {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .tile-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--tg-light);
+  }
+
+  .card--stats {
+    grid-column: span 3;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 192px;
+    background: linear-gradient(180deg, #0f131d 0%, #0b0e14 100%);
+  }
+
+  .stats-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+  }
+
+  .stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .stat-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  .card--teaser {
+    grid-column: span 12;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background:
+      radial-gradient(ellipse 40% 120% at 100% 50%, rgba(34, 158, 217, 0.14) 0%, transparent 70%),
+      var(--surface-1);
+  }
+
+  .teaser-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .teaser-badge {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tg-light);
+    white-space: nowrap;
+  }
+
+  .teaser-text {
+    min-width: 0;
+  }
+
+  .teaser-title {
+    margin: 0 0 2px;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  .teaser-sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .teaser-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--highlight);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .teaser-link:hover {
+    background: var(--surface-3);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+
+  .mobile-portrait-strip {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .card--hero,
+    .card--portrait {
+      grid-column: span 12;
+      min-height: auto;
+    }
+
+    .card--portrait {
+      min-height: 360px;
+    }
+
+    .card--tile,
+    .card--stats {
+      grid-column: span 6;
+    }
+
+    .card--teaser {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .page {
+      padding: 12px 14px 36px;
+    }
+
+    .topbar {
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+    }
+
+    .topbar-right .hide-xs {
+      display: none;
+    }
+
+    .bento {
+      gap: 12px;
+    }
+
+    .card--portrait {
+      display: none;
+    }
+
+    .mobile-portrait-strip {
+      display: block;
+      position: relative;
+      height: 196px;
+      margin: -18px -18px 16px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-portrait-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 6%;
+      display: block;
+    }
+
+    .mobile-portrait-strip .portrait-scrim {
+      background: linear-gradient(180deg, rgba(5, 6, 8, 0.25) 0%, rgba(5, 6, 8, 0.05) 35%, rgba(12, 15, 22, 0.96) 100%);
+    }
+
+    .mobile-portrait-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 2;
+    }
+
+    .mobile-portrait-quote {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(13, 16, 23, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      line-height: 1.35;
+      color: #e5e9f0;
+    }
+
+    .card--hero {
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    .status-row {
+      margin-bottom: 12px;
+      gap: 6px;
+    }
+
+    .live-badge {
+      padding: 4px 10px;
+      font-size: 11.5px;
+    }
+
+    .mono-pill {
+      padding: 4px 8px;
+      font-size: 10.5px;
+    }
+
+    .hero-title {
+      font-size: 31px;
+      margin-bottom: 8px;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      line-height: 1.48;
+      margin-bottom: 16px;
+    }
+
+    .cta-stack {
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      flex: none;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .btn--secondary {
+      padding: 11px 14px;
+      font-size: 12.5px;
+    }
+
+    .ig-hint {
+      padding: 10px 12px;
+      font-size: 12px;
+      gap: 9px;
+    }
+
+    .card--tile {
+      grid-column: span 12;
+      min-height: auto;
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .tile-top {
+      margin-bottom: 10px;
+    }
+
+    .tile-title {
+      font-size: 16px;
+    }
+
+    .tile-sub {
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .card--stats {
+      grid-column: span 12;
+      min-height: auto;
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .stat-list {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-row {
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      border-bottom: 0;
+      padding-bottom: 0;
+      padding-right: 8px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-row:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .stat-num {
+      font-size: 18px;
+    }
+
+    .stat-desc {
+      font-size: 11px;
+      text-align: left;
+    }
+
+    .card--teaser {
+      padding: 16px;
+      border-radius: 16px;
+      gap: 12px;
+    }
+
+    .teaser-left {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .teaser-link {
+      width: 100%;
+      justify-content: center;
+    }
   }
 </style>
 </head>
 <body>
-<main>
-  <div class="label">SANCHEBAS & ВАЛЕРА | БЕСПЛАТНЫЙ ГАЙД</div>
-  <h1 id="title">ChatGPT на Android</h1>
+<noscript><div><img src="https://mc.yandex.ru/watch/114333893" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<div class="bg-grid" aria-hidden="true"></div>
 
-  <div class="tabs" role="tablist" aria-label="Гайды по ChatGPT">
-    <button id="tab-android" role="tab" data-os="android" aria-controls="android" aria-selected="true" tabindex="0">Android</button>
-    <button id="tab-iphone" role="tab" data-os="iphone" aria-controls="iphone" aria-selected="false" tabindex="-1">iPhone</button>
-    <button id="tab-pay" role="tab" data-os="pay" aria-controls="pay" aria-selected="false" tabindex="-1">Оплата</button>
-    <button id="tab-valera" role="tab" data-os="valera" aria-controls="valera" aria-selected="false" tabindex="-1">Валера</button>
-    <button id="tab-prompts" role="tab" data-os="prompts" aria-controls="prompts" aria-selected="false" tabindex="-1">Промпты</button>
-  </div>
-
-  <section id="android" role="tabpanel" aria-labelledby="tab-android">
-    <div class="intro">
-      <b>БЕЗ ЛИШНЕЙ ХУЙНИ!</b>
-      <b>ВСЁ ПО ШАГАМ</b>
-      <p>Два способа поставить ChatGPT.<br>
-      Способ 1 — через RuStore. Проще и быстрее.<br>
-      Не вышло — способ 2, через APKMirror.<br>
-      Ссылки прямо на нужных шагах.<br>
-      Никакой отдельной свалки ссылок в конце.<br>
-      Всё, погнали, блядь!</p>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>sanchebas.com</span>
+    </a>
+    <div class="topbar-right">
+      <span class="mono-pill hide-xs"><span data-metric="reels-views">13M+</span><span>REELS</span></span>
+      <span class="mono-pill hide-xs"><span data-metric="tg-subs">5 000+</span><span>В ТГ</span></span>
+      <a class="mono-pill mono-pill--link" href="./guide/">Открыть гайд →</a>
     </div>
+  </header>
 
-    <h2 class="way">СПОСОБ 1. Через RuStore</h2>
-
-    <div class="step">
-      <h2>ШАГ 1. Ставим ChatGPT из RuStore</h2>
-      <p>Открой ссылку:</p>
-      <a class="btn" href="https://www.rustore.ru/catalog/app/com.openai.chatgpt" target="_blank" rel="noopener">CHATGPT В RUSTORE</a>
-      <p>Нажми «Установить».<br>
-      Если RuStore на телефоне нет — сначала поставь его, потом вернись по ссылке.<br>
-      Проверяй разработчика: OpenAI.<br>
-      Дождись завершения.</p>
-      <p class="note"><b>Не сработало? Читай ниже — способ 2.</b><br>
-      Страница не грузится, нет кнопки «Установить» или Android ниже 12 — не мучайся, сразу на способ 2.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 2. Запускаем ChatGPT</h2>
-      <p>Открой ChatGPT.<br>
-      Войди или зарегистрируйся любым удобным способом.<br>
-      Для входа используй VPN.<br>
-      Пока осваиваем бесплатную версию.<br>
-      Оплата Plus — во вкладке «Оплата».</p>
-      <p class="note">Всё работает? Способ 2 тебе не нужен — листай в самый низ.</p>
-    </div>
-
-    <h2 class="way">СПОСОБ 2. Через APKMirror</h2>
-
-    <div class="step">
-      <h2>ШАГ 1. Ставим APKMirror Installer</h2>
-      <p>Открой ссылку:</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.apkmirror.helper.prod" target="_blank" rel="noopener">СКАЧАТЬ УСТАНОВЩИК</a>
-      <p>Нажми «Установить».<br>
-      Дождись завершения.<br>
-      Это программа для установки файлов .apkm.</p>
-      <img src="img/android-1.jpg" alt="APKMirror Installer в Google Play" width="600" height="1300" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 2. Скачиваем ChatGPT</h2>
-      <p>Открой страницу:</p>
-      <a class="btn" href="https://www.apkmirror.com/apk/openai/chatgpt/#all_versions" target="_blank" rel="noopener">СКАЧАТЬ CHATGPT</a>
-      <p>Если открылось описание — пролистай вниз до блока «All versions».<br>
-      Нажми на самую верхнюю версию в этом списке.</p>
-      <img src="img/android-versions.jpg" alt="Список All versions на APKMirror, самая верхняя версия обведена" width="600" height="723" loading="lazy">
-      <p style="margin-top:14px">Откроется страница версии. Сверху реклама — листай вниз.<br>
-      Или сразу нажми вкладку DOWNLOAD.<br>
-      Найдёшь таблицу «Download ChatGPT».<br>
-      Смотри колонку Arch и выбирай строку под свой Android:</p>
-      <p style="margin-top:8px">• Android 13 и новее — <b>universal</b><br>
-      • Android 10–12 — <b>arm64-v8a</b><br>
-      • Android 7–9 — <b>arm64-v8a + armeabi-v7a</b></p>
-      <p class="note">Не знаешь свой Android? Настройки → О телефоне → Версия Android.</p>
-      <p style="margin-top:10px">Если подходящих строк несколько — бери любую.<br>
-      В нужной строке нажми на номер версии слева.</p>
-      <img src="img/android-variants.jpg" alt="Таблица вариантов ChatGPT, строка universal обведена" width="600" height="992" loading="lazy">
-      <p style="margin-top:14px">Откроется ещё одна страница. Листай вниз до чёрной кнопки.<br>
-      Нажми Download APK Bundle и скачай .apkm.</p>
-      <img src="img/android-download.jpg" alt="Чёрная кнопка DOWNLOAD APK BUNDLE" width="600" height="284" loading="lazy">
-      <p style="margin-top:14px">Если сайт попросит подтвердить, что ты человек, — поставь галочку.<br>
-      Проверяй разработчика: OpenAI.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 3. Находим скачанный файл</h2>
-      <p class="note" style="margin:0 0 12px !important"><b>Быстрый путь:</b> когда файл скачается, нажми на него прямо в браузере или в уведомлении.<br>
-      Телефон предложит открыть его через APKMirror Installer — соглашайся.<br>
-      Дальше сразу переходи к шагу 4.</p>
-      <p>Не вышло? Тогда так:<br>
-      Открой APKMirror Installer.<br>
-      Выбери «Browse files» или «Обзор файлов».<br>
-      Если телефон спросит доступ к файлам или хранилищу — разреши.<br>
-      Открой папку «Загрузки» (Download).<br>
-      Найди файл ChatGPT с расширением .apkm.<br>
-      Нажми на этот файл.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 4. Устанавливаем приложение</h2>
-      <p>Нажми «Install» / «Установить».<br>
-      Если Android запросит разрешение, разреши установку из APKMirror Installer.<br>
-      Нажми «Настройки» в этом окне.<br>
-      Откроется экран «Установка неизвестных приложений».<br>
-      Включи переключатель «Разрешить из этого источника».<br>
-      На Samsung, Xiaomi и других название может немного отличаться — ищи похожее.<br>
-      Вернись назад и подтверди установку.<br>
-      Дождись завершения.<br>
-      Значок ChatGPT появится среди приложений.</p>
-      <p class="note">Окно с разрешением не появилось, а установка не идёт? Открой Настройки → Приложения → APKMirror Installer → «Установка неизвестных приложений» и включи переключатель там.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 5. Запускаем ChatGPT</h2>
-      <p>Открой ChatGPT.<br>
-      Войди или зарегистрируйся любым удобным способом.<br>
-      Для входа используй VPN.<br>
-      Пока осваиваем бесплатную версию.<br>
-      Оплата Plus — во вкладке «Оплата».</p>
-    </div>
-
-    <div class="step done">
-      <h2>ГОТОВО!</h2>
-      <a class="btn" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">Telegram: @sanchebas_ai</a>
-    </div>
-  </section>
-
-  <section id="iphone" role="tabpanel" aria-labelledby="tab-iphone" hidden>
-    <div class="intro">
-      <b>БЕЗ ЛИШНЕЙ ХУЙНИ!</b>
-      <b>ВСЁ ПО ШАГАМ</b>
-      <p>App Store → США → ChatGPT<br>
-      Оплата Plus — во вкладке «Оплата».</p>
-    </div>
-
-    <div class="step">
-      <h2>ПЕРЕД НАЧАЛОМ</h2>
-      <p>Потрать баланс Аккаунта Apple до нуля.<br>
-      Отмени все подписки в App Store.<br>
-      Иначе Apple не даст сменить страну.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 1. Открываем App Store</h2>
-      <p>Открой App Store.<br>
-      Нажми на значок профиля справа вверху.</p>
-      <img src="img/ios-1.jpg" alt="Значок профиля в App Store" width="600" height="1298" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 2. Нажимаем на аккаунт</h2>
-      <p>Нажми на карточку с именем и фамилией в середине экрана.<br>
-      Откроются настройки учётной записи.</p>
-      <img src="img/ios-2.jpg" alt="Карточка аккаунта Apple" width="600" height="1298" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 3. Настройки аккаунта</h2>
-      <p>Открой настройки учётной записи.<br>
-      Найди строку «Страна/регион» и нажми на неё.</p>
-      <img src="img/ios-3.jpg" alt="Строка Страна/регион" width="600" height="1298" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 4. Выбираем США</h2>
-      <p>Найди и нажми «Соединённые Штаты».<br>
-      Подтверди изменение страны.<br>
-      Откроются условия — нажми «Принимаю».</p>
-      <img src="img/ios-4.jpg" alt="Список стран, Соединённые Штаты" width="600" height="1298" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 5. Заполняем поля</h2>
-      <p>Способ оплаты: «Нет».<br>
-      Адрес: 768 5th Avenue<br>
-      Город: New York<br>
-      Штат: New York<br>
-      Индекс: 10019<br>
-      Телефон: (212) + 7 цифр<br>
-      Впиши любые 7 цифр.</p>
-      <p class="note">Адрес, город, штат и индекс указаны условно. Их никто не проверяет. Можете вписать данные, которые я вам дал.</p>
-      <img src="img/ios-5.jpg" alt="Заполненные поля адреса" width="600" height="1298" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 6. Подтверждаем</h2>
-      <p>Нажми синюю галочку (ОК) вверху экрана.<br>
-      Проверь в настройках, что страна теперь США.</p>
-      <img src="img/ios-6.jpg" alt="Синяя галочка вверху экрана" width="600" height="1298" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 7. Скачиваем ChatGPT</h2>
-      <p>Зайди в App Store.<br>
-      Найди ChatGPT.<br>
-      Разработчик: OpenAI OpCo, LLC.<br>
-      Нажми «Загрузить».</p>
-      <img src="img/ios-7.jpg" alt="ChatGPT в App Store" width="600" height="1298" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 8. Запускаем ChatGPT</h2>
-      <p>Открой ChatGPT и зарегистрируйся любым удобным способом.<br>
-      Для входа понадобится VPN.<br>
-      Пока осваиваем бесплатную версию.<br>
-      Оплата Plus — во вкладке «Оплата».<br>
-      Можно вернуть российский регион App Store обратно.</p>
-    </div>
-
-    <div class="step done">
-      <h2>ГОТОВО!</h2>
-      <a class="btn" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">Telegram: @sanchebas_ai</a>
-    </div>
-  </section>
-
-  <section id="pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
-    <div class="intro">
-      <b>БЕЗ ЛИШНЕЙ ХУЙНИ!</b>
-      <b>ВСЁ ПО ШАГАМ</b>
-      <p>Подключаем платный тариф нашему Валере.<br>
-      Два способа: своя карта ZARUB или сервис Kupikod.<br>
-      Способ 1 — карта для любых оплат и подписок.<br>
-      Способ 2 — подписка по ID, без выпуска карты.<br>
-      Ссылки прямо на нужных шагах.<br>
-      Всё, погнали, блядь!</p>
-    </div>
-
-    <div class="step">
-      <h2>СРАВНЕНИЕ ТАРИФОВ CHATGPT</h2>
-      <p>Цены указаны за месяц. Лимиты и доступность отдельных функций могут меняться — перед оплатой проверь сумму на официальной странице.</p>
-      <div class="plans-table-wrap">
-        <table class="plans-table">
-          <thead><tr><th>Что сравниваем</th><th>🆓 Free<br>0 $</th><th>🟢 Go<br>8 $/мес</th><th>💚 Plus<br>20 $/мес</th><th>🚀 Pro<br>100/200/500 $</th></tr></thead>
-          <tbody>
-            <tr><td>Для кого</td><td>Попробовать</td><td>Нужны лимиты</td><td>Работа и учёба</td><td>ИИ каждый день</td></tr>
-            <tr><td>Сообщения и файлы</td><td>Ограниченно</td><td>Больше</td><td>Ещё больше</td><td>Максимум</td></tr>
-            <tr><td>Модели и рассуждения</td><td>Базовые</td><td>Больше доступа</td><td>Продвинутые</td><td>Максимальные</td></tr>
-            <tr><td>Картинки, голос, память</td><td>Лимиты</td><td>Расширено</td><td>Расширено</td><td>Самые высокие лимиты</td></tr>
-            <tr><td>Проекты, свои GPT, Codex, Deep Research</td><td>Не всё доступно</td><td>Часть функций</td><td>Да</td><td>Да, с максимумом лимитов</td></tr>
-          </tbody>
-        </table>
+  <main class="bento">
+    <section class="card card--hero">
+      <div class="mobile-portrait-strip">
+        <img src="img/valera-avatar.jpg" width="800" height="731" alt="Валера у чёрной Шкоды на закате" decoding="async">
+        <div class="portrait-scrim"></div>
+        <div class="mobile-portrait-badge">
+          <span class="glass-tag">GPT ВАЛЕРА · LIVE</span>
+        </div>
+        <div class="mobile-portrait-quote">
+          <span>«Залетай в Telegram — там бесплатный гайд, промпт Валеры и рабочие разборы.»</span>
+        </div>
       </div>
-      <p class="note"><b>Вывод:</b> Free — для знакомства; Go — если Free заканчивается; Plus — оптимальный рабочий вариант; Pro — для постоянной тяжёлой нагрузки.</p>
-      <a class="btn" href="https://chatgpt.com/pricing" target="_blank" rel="noopener">ПРОВЕРИТЬ ЦЕНЫ НА CHATGPT</a>
-      <p class="caption">Проверено 19 ноября 2026 года. API оплачивается отдельно.</p>
+
+      <div>
+        <div class="status-row">
+          <span class="live-badge"><span class="live-dot"></span>Валера 24/7 в Telegram</span>
+          <span class="mono-pill">@sanchebas_ai</span>
+        </div>
+
+        <h1 class="hero-title">Sanchebas &amp;<br>GPT Валера</h1>
+        <p class="hero-lead">
+          <strong>ChatGPT простыми словами</strong> — от установки на телефон и оплаты Plus до настройки собственного дерзкого цифрового напарника за 5 минут.
+        </p>
+      </div>
+
+      <div>
+        <div class="cta-stack">
+          <a class="btn btn--primary js-tg-link" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.8-2.1-1.9-1.6L2.8 10.1c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.4.6l2.5-2.3 4.6 3.4c.9.7 2.2.2 2.4-.9L21.9 4.6zM9.2 13.7l8.5-5.6-6.7 7.1-.3 2.7-1.5-4.2z"/></svg>
+            <span>Перейти в Telegram @sanchebas_ai</span>
+          </a>
+          <button type="button" class="btn btn--secondary" id="copy-handle" data-copy="@sanchebas_ai" aria-live="polite">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Скопировать @sanchebas_ai</span>
+          </button>
+        </div>
+
+        <div class="ig-hint">
+          <span class="ig-hint-icon" aria-hidden="true">⋯</span>
+          <span>Не открылся в Instagram? Нажми <strong>⋯</strong> в правом верхнем углу → <strong>Открыть в браузере</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card card--portrait" aria-label="Портрет Валеры">
+      <img class="portrait-img" src="img/valera-avatar.jpg" width="800" height="731" alt="Валера у чёрной Шкоды на закате" decoding="async">
+      <div class="portrait-scrim"></div>
+      <div class="portrait-top">
+        <span class="glass-tag">GPT ВАЛЕРА · PERSONA</span>
+        <span class="glass-tag">LIVE VOICE</span>
+      </div>
+      <div class="portrait-bubble">
+        <div class="bubble-head">
+          <span class="bubble-name"><span class="live-dot"></span>Валера</span>
+          <span class="bubble-time">сейчас · @sanchebas_ai</span>
+        </div>
+        <p class="bubble-text">Здорово! Все шаги установки, готовый промпт для настройки характера и шпаргалка на неделю — уже в канале и в бесплатном гайде ниже.</p>
+      </div>
+    </aside>
+
+    <a class="card card--tile" href="./guide/#valera">
+      <div>
+        <div class="tile-top">
+          <span class="tile-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </span>
+          <span class="tile-code">01 · ГАЙД</span>
+        </div>
+        <h2 class="tile-title">Промпт Валеры</h2>
+        <p class="tile-sub">5 минут настройки: характер, пользовательские инструкции и живой голос Spruce.</p>
+      </div>
+      <div class="tile-foot">
+        <span>/guide#valera</span>
+        <span aria-hidden="true">→</span>
+      </div>
+    </a>
+
+    <a class="card card--tile" id="tile-install" href="./guide/#iphone">
+      <div>
+        <div class="tile-top">
+          <span class="tile-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </span>
+          <span class="tile-code">02 · СТАРТ</span>
+        </div>
+        <h2 class="tile-title">Установка и оплата</h2>
+        <p class="tile-sub">iPhone (App Store США), Android (RuStore / APKMirror) и оплата тарифа Plus.</p>
+      </div>
+      <div class="tile-foot">
+        <span id="tile-install-path">/guide#iphone</span>
+        <span aria-hidden="true">→</span>
+      </div>
+    </a>
+
+    <a class="card card--tile" href="./guide/#prompts">
+      <div>
+        <div class="tile-top">
+          <span class="tile-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </span>
+          <span class="tile-code">03 · БАЗА</span>
+        </div>
+        <h2 class="tile-title">Шпаргалка промптов</h2>
+        <p class="tile-sub">6 рабочих промптов для работы и быта: договоры, сметы, письма и таблицы.</p>
+      </div>
+      <div class="tile-foot">
+        <span>/guide#prompts</span>
+        <span aria-hidden="true">→</span>
+      </div>
+    </a>
+
+    <div class="card card--stats">
+      <div class="stats-label">Цифры проекта</div>
+      <div class="stat-list">
+        <div class="stat-row">
+          <span class="stat-num" data-metric="reels-views">13M+</span>
+          <span class="stat-desc">просмотров Reels</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-num" data-metric="tg-subs">5 000+</span>
+          <span class="stat-desc">подписчиков в ТГ</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-num">0 ₽</span>
+          <span class="stat-desc">базовый гайд</span>
+        </div>
+      </div>
     </div>
 
-    <h2 class="way">СПОСОБ 1. Картой ZARUB</h2>
+    <section class="card card--teaser">
+      <div class="teaser-left">
+        <span class="teaser-badge">СКОРО</span>
+        <div class="teaser-text">
+          <h2 class="teaser-title">Закрытый клуб + Валера Pro в Telegram</h2>
+          <p class="teaser-sub">Голосовой Валера прямо в чате без VPN, разборы задач и закрытая база рабочих сценариев.</p>
+        </div>
+      </div>
+      <a class="teaser-link js-tg-link" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">Узнать первым в канале →</a>
+    </section>
+  </main>
+</div>
 
-    <div class="step">
-      <h2>ШАГ 1. Узнаём сумму в ChatGPT</h2>
-      <p>Открой страницу с тарифами:</p>
-      <a class="btn" href="https://chatgpt.com/pricing" target="_blank" rel="noopener">ОТКРЫТЬ ТАРИФЫ CHATGPT</a>
-      <p>Если попросит, войди в аккаунт.<br>
-      Для входа используй VPN.<br>
-      Выбери тариф: Go, Plus или Pro.<br>
-      Нажми кнопку покупки у выбранного тарифа.<br>
-      Дойди до формы оплаты. Запиши сумму и валюту.<br>
-      Пока не плати.</p>
-      <p class="note"><b>Тарифы ChatGPT, $ в месяц:</b><br>
-      Go — $8.<br>
-      Plus — $20.<br>
-      Pro — $100, $200 или $500. Чем дороже, тем выше лимиты.<br>
-      Проверено 17 ноября 2026 года.</p>
-      <p class="note">В форме не доллары?<br>
-      Можно пополнить с запасом. Лишнее останется на карте и уйдёт на следующую оплату.<br>
-      А можно спросить в <a href="https://t.me/zarub_help_bot" target="_blank" rel="noopener">поддержке ZARUB</a>: сколько долларов нужно на карте с учётом конвертации и комиссии.<br>
-      Сумму и валюту возьми из формы.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 2. Открываем бота ZARUB</h2>
-      <p>Открой ссылку:</p>
-      <a class="btn" href="https://t.me/zarub_robot?start=ref_YzurIU" target="_blank" rel="noopener">ОТКРЫТЬ БОТА ZARUB</a>
-      <p class="caption">Реферальная ссылка.</p>
-      <p>Нажми «Запустить».<br>
-      Откроется приложение ZARUB.<br>
-      На главном экране два баланса: «Баланс» и «Баланс карт».<br>
-      Сначала пополни баланс. Карту выпустим после.</p>
-      <img src="img/pay-bot-main.jpg" alt="Главный экран ZARUB: баланс, баланс карт и карта Visa" width="377" height="584" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 3. Пополняем баланс ZARUB</h2>
-      <p>Нажми «Пополнить баланс».<br>
-      Выбери СБП.<br>
-      Введи сумму в рублях. Минимум 100 ₽, максимум 200 000 ₽.<br>
-      Сумма должна покрыть выпуск карты, подписку и комиссии.<br>
-      Нажми «Далее».<br>
-      Внизу увидишь «К зачислению», «Курс», «Комиссию» и «Итого к оплате».<br>
-      Проверь их перед оплатой.<br>
-      Оплати через своё банковское приложение.<br>
-      Дождись зачисления на баланс ZARUB.</p>
-      <img src="img/pay-topup-method.jpg" alt="Выбор способа оплаты при пополнении счета ZARUB" width="368" height="579" loading="lazy">
-      <img src="img/pay-topup-amount.jpg" alt="Сумма 5 000 ₽: курс, комиссия и сумма к зачислению" width="376" height="579" loading="lazy">
-      <p class="note"><b>За что платим:</b><br>
-      Выпуск виртуальной Visa — $19. Обслуживание — $0 в месяц.<br>
-      Плюс сумма подписки из шага 1.<br>
-      Плюс комиссии: СБП — 7%, минимум 1&nbsp;₽. Перевод на карту — 1,5%. Оплата картой — $0,35.<br>
-      <a href="https://zarub.io/tariffs#calculator" target="_blank" rel="noopener">Калькулятор ZARUB</a> считает выпуск и пополнение. Комиссию $0,35 за платёж учти отдельно.<br>
-      После успешного выпуска карты стоимость выпуска не возвращают.<br>
-      Тарифы проверены 16 ноября 2026 года.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 4. Выпускаем и пополняем карту</h2>
-      <p>Когда баланс пополнен, вернись на главный экран.<br>
-      Нажми «Выпустить карту».<br>
-      Выбери VISA за $19. Она поддерживает 3DS.<br>
-      Оплати выпуск с баланса ZARUB.<br>
-      Дождись карты в блоке «Ваши карты».<br>
-      Нажми «Пополнить» и переведи на карту сумму для подписки.<br>
-      Проверь, что деньги на карте, а не только на балансе ZARUB.<br>
-      Нажми «Реквизиты».</p>
-      <p class="note">Если в форме ChatGPT доллары, положи на карту итоговую сумму плюс $0,35 за платёж.<br>
-      Если валюта другая, используй сумму, которую уточнил в шаге 1.</p>
-      <img src="img/pay-card-shop.jpg" alt="Каталог карт ZARUB: VISA за 19 долларов" width="377" height="582" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 5. Вводим карту ZARUB</h2>
-      <p>Вернись на страницу оплаты ChatGPT.<br>
-      Выбери оплату картой.<br>
-      Введи номер карты, срок и CVV из реквизитов ZARUB.<br>
-      Заполни имя и платёжный адрес по данным для твоей карты.<br>
-      Проверь тариф, сумму и период подписки.</p>
-      <p class="note">Не знаешь, какой адрес или индекс указать? Не выдумывай.<br>
-      Спроси <a href="https://t.me/zarub_help_bot" target="_blank" rel="noopener">поддержку ZARUB</a> до оплаты.<br>
-      Не отправляй никому пароль от ChatGPT, CVV и коды подтверждения.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 6. Подтверждаем оплату</h2>
-      <p>Нажми кнопку оплаты.<br>
-      Если появится поле для одноразового кода, открой бота ZARUB в Telegram.<br>
-      Скопируй OTP-код из сообщения бота.<br>
-      Вставь его в поле на странице оплаты.<br>
-      Если следом запросит 3DS-пароль, возьми его из реквизитов карты ZARUB.<br>
-      Введи пароль и подтверди платёж.<br>
-      Дождись результата на странице ChatGPT.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 7. Проверяем тариф</h2>
-      <p>Вернись в ChatGPT.<br>
-      Обнови страницу.<br>
-      Открой настройки аккаунта.<br>
-      Проверь, что включился выбранный тариф.</p>
-      <p class="note"><b>Тариф не появился?</b><br>
-      Открой карту в ZARUB и нажми «История операций».<br>
-      Найди платёж и посмотри статус.<br>
-      «Одобрено», а тариф не включился — напиши в <a href="https://help.openai.com/" target="_blank" rel="noopener">поддержку ChatGPT</a>. Укажи дату и сумму платежа.<br>
-      «В ожидании» — повторно не плати. Если статус не меняется, напиши в <a href="https://t.me/zarub_help_bot" target="_blank" rel="noopener">поддержку ZARUB</a>.<br>
-      «Отклонено» — проверь баланс карты и реквизиты.</p>
-    </div>
-
-    <h2 class="way">СПОСОБ 2. Через Kupikod</h2>
-
-    <div class="step">
-      <h2>ШАГ 1. Открываем Kupikod</h2>
-      <p>Открой страницу подписки:</p>
-      <a class="btn" href="https://kupikod.com/console/chatgpt" target="_blank" rel="noopener">ОТКРЫТЬ CHATGPT В KUPIKOD</a>
-      <p>Вкладку «По ID» не меняй: подписку включат на твой аккаунт.<br>
-      Логин и пароль не понадобятся.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 2. Выбираем тариф</h2>
-      <p>Выбери срок и тариф: Go, Plus или Pro.<br>
-      Для Plus нажми карточку «Plus 1 месяц».<br>
-      Цены за месяц на 17 ноября 2026 года: Go — 892 ₽, Plus — 2 349 ₽, Pro x5 — 13 117 ₽, Pro x20 — 22 486 ₽.</p>
-      <img src="img/kupikod-tariffs.jpg" alt="Тарифы ChatGPT в Kupikod: Go, Plus, Pro x5 и Pro x20 на 1 месяц" width="780" height="1090" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 3. Указываем email</h2>
-      <p>Введи свой Email. На него придёт чек и ссылка на заказ.<br>
-      Поставь галочку «На моём аккаунте отсутствует активная подписка».<br>
-      Переключатель про Kupikod ID оставь как есть: он отправляет чек на почту.</p>
-      <img src="img/kupikod-form.jpg" alt="Форма заказа Kupikod: email, галочка про подписку и переключатель с чеком" width="780" height="1490" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 4. Оплачиваем заказ</h2>
-      <p>Нажми «Купить».<br>
-      Выбери способ оплаты: Купикоины, СБП или Картой.<br>
-      Оплати.<br>
-      После оплаты откроется страница заказа.</p>
-      <img src="img/kupikod-pay.jpg" alt="Оплата заказа Kupikod: способы оплаты, итог 2 349 ₽ и кнопка «Купить»" width="780" height="1150" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 5. Вставляем данные сессии ChatGPT</h2>
-      <p>На странице заказа нажми «Получить заказ».<br>
-      Войди в ChatGPT в браузере, не в приложении.<br>
-      Открой <a href="https://chatgpt.com/api/auth/session" target="_blank" rel="noopener">chatgpt.com/api/auth/session</a>.<br>
-      Выдели и скопируй весь текст со страницы целиком (от первой «{» до последней «}»).<br>
-      Вставь его в форму на странице заказа Kupikod и отправь.</p>
-      <p class="note">Вкладка в Kupikod называется «По ID», но сама форма просит весь текст сессии — один короткий ID она не пропустит.<br>
-      Пароль ты не передаёшь, но в этом тексте есть временный токен доступа: вставляй его только на странице заказа Kupikod и никому не пересылай.<br>
-      Как только подписка придёт, можно для спокойствия зайти в настройки ChatGPT → Безопасность → «Выйти со всех устройств» и войти заново.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 6. Ждём доставку</h2>
-      <p>Вернись на страницу заказа.<br>
-      Дождись статуса «Заказ доставлен».<br>
-      Обычно это занимает до 40 минут.<br>
-      Подписка может появиться в аккаунте ещё в течение 30 минут.</p>
-      <p class="note"><b>Заказ не пришёл?</b><br>
-      Напиши в <a href="https://t.me/kupikod_bot" target="_blank" rel="noopener">поддержку Kupikod</a> и укажи номер заказа.<br>
-      Если подписка не активировалась в срок, возврат возможен.</p>
-    </div>
-
-    <div class="step done">
-      <h2>ГОТОВО!</h2>
-      <a class="btn" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">Telegram: @sanchebas_ai</a>
-    </div>
-  </section>
-
-  <section id="valera" role="tabpanel" aria-labelledby="tab-valera" hidden>
-    <div class="intro">
-      <b>ПОЗНАКОМЬТЕСЬ, ВАШ ВАЛЕРА!</b>
-      <b>ВСЁ ПО ШАГАМ</b>
-      <p>Настрой ChatGPT как дерзкого, с ебанцой цифрового кореша. Всё по шагам, всё окей!<br>
-      Погнали, блядь! Сейчас соберём тебе цифрового кореша.</p>
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 1. Открываем меню</h2>
-      <p>Откройте ChatGPT и нажмите значок меню слева вверху.</p>
-      <img src="img/valera-1.jpg" alt="Главный экран ChatGPT, значок меню слева вверху обведён" width="600" height="1301" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 2. Открываем настройки</h2>
-      <p>В боковом меню внизу находится ваша аватарка.<br>
-      Нажмите на аватарку внизу бокового меню.</p>
-      <p class="note">Вот она, аватарка. Не промахнись, ё-моё!</p>
-      <img src="img/valera-2.jpg" alt="Боковое меню ChatGPT, аватарка внизу обведена" width="600" height="1301" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 3. Идём в персонализацию</h2>
-      <p>Здесь находятся настройки характера и пользовательские инструкции.<br>
-      Нажмите «Персонализация».</p>
-      <p class="note">Жми «Персонализация». Характер сам себя не настроит, блядь.</p>
-      <img src="img/valera-3.jpg" alt="Настройки ChatGPT, строка Персонализация обведена" width="600" height="1300" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 4. Выбираем характер</h2>
-      <p>Выбираем «Циничный» и «Более» для энтузиазма. Это не обязательно: пробуйте свои варианты. У меня именно так.<br>
-      Затем откройте «Пользовательские инструкции».</p>
-      <p class="note">Не пугайся слова «Циничный»: нам нужен кореш, а не зануда.</p>
-      <img src="img/valera-4.jpg" alt="Экран Персонализация: Циничный, Более и поле Пользовательские инструкции" width="600" height="1300" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 5. Вставляем инструкции</h2>
-      <p>Вставьте готовый промпт в поле «Пользовательские инструкции» и сохраните его (нажмите галочку).</p>
-      <div class="prompt-box" id="valera-prompt">Общайся со мной как близкий братан.
-Максимально живо, эмоционально, дерзко, с юмором, сарказмом, современным Сленгом и САМОЕ ГЛАВНОЕ крепким матом без лишней самоцензуры. Используй богатые интонации, меняй темп речи, делай паузы, смейся, эмоционально реагируй и естественно подхватывай мои шутки. Никакого официоза, шаблонных фраз и роботизированной манеры.
-Говори коротко, спонтанно, как настоящий собеседник.И давай научимся друг друга подъебывать , угарать друг над другом, перед ответом ! Да и в целом! Вставляй слова :блядь, хули, ебанулся, пиздец и так далее! Учись у меня и разбавляй своими красивыми изысканными матершиными словами</div>
-      <button type="button" class="btn copy-btn" data-copy="valera-prompt">СКОПИРОВАТЬ ПРОМПТ</button>
-      <img src="img/valera-5.jpg" alt="Поле Пользовательские инструкции с вставленным промптом и кнопкой сохранения" width="600" height="1301" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 6. Настраиваем голос</h2>
-      <p>Откройте настройки голоса, выберите Spruce и режим Live. Голос можно поменять по вкусу.</p>
-      <p class="note">Выбирай голос по душе. Даже мат должен звучать красиво!</p>
-      <img src="img/valera-6.jpg" alt="Настройки голоса ChatGPT: голос Spruce и модель Live" width="600" height="1301" loading="lazy">
-    </div>
-
-    <div class="step">
-      <h2>ШАГ 7. Запускаем Валеру!</h2>
-      <p>Ну всё, блядь, Валера на связи! Жми синюю кнопку и начинай угар.<br>
-      Нажмите синюю кнопку голосового режима справа от строки ввода.<br>
-      Скажите: «Валера, здорово, братан!»</p>
-      <p class="note"><b>Ваш Валера ждёт вопросов!</b><br>
-      Ну всё, братан! Начинаем дружеский разъёб.</p>
-      <img src="img/valera-7.jpg" alt="Экран чата ChatGPT, синяя кнопка голосового режима справа обведена" width="600" height="1301" loading="lazy">
-    </div>
-
-    <div class="step secret">
-      <h2>СТАНЬ ПРИМЕРОМ ДЛЯ ВАЛЕРЫ!</h2>
-      <p><b>Самый важный секрет живого общения.</b></p>
-      <p>Чтобы воспитать такого Валеру, вам самим придётся стать немного Валерой! Я в жизни, конечно, матерюсь, но, блядь, не в таком объёме.</p>
-      <p>Не стесняйтесь подкалывать своего кореша! Чтобы он подхватил ваш стиль, понадобится время. Сколько именно — никто не знает, у всех по-разному.</p>
-      <p>Общайтесь регулярно, шутите, используйте привычные вам выражения. Валера будет подстраиваться под тон беседы и чаще отвечать в похожей манере.</p>
-      <p>Все инструкции, промпты и настройки я скопировал в точности, как у себя. Ничего не прятал и не выдумывал.</p>
-      <p>Угорайте с друзьями, экспериментируйте, учитесь и получайте удовольствие. Пусть у каждого будет свой неповторимый Валера!</p>
-      <p><b>Всем успехов, братва!</b></p>
-    </div>
-
-    <div class="step done">
-      <h2>ГОТОВО!</h2>
-      <a class="btn" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">Telegram: @sanchebas_ai</a>
-    </div>
-  </section>
-
-  <section id="prompts" role="tabpanel" aria-labelledby="tab-prompts" hidden>
-    <div class="intro">
-      <b>БЕЗ ЛИШНЕЙ ХУЙНИ!</b>
-      <b>6 РАБОЧИХ ПРОМПТОВ НЕДЕЛИ</b>
-      <p>Всё, что разбирали за неделю практики в канале.<br>
-      Жми «Скопировать промпт», вставляй в ChatGPT и работай.<br>
-      Сохрани страницу в закладки или кинь знакомым.<br>
-      Всё, погнали, блядь!</p>
-    </div>
-
-    <div class="step">
-      <h2>1. ДОГОВОР, КП ИЛИ СЧЁТ</h2>
-      <p>Грузи файл PDF или DOCX через «+», убери паспорт, ИНН и реквизиты. В скобках выбери свою сторону.</p>
-      <div class="prompt-box" id="prompt-contracts">Проверь документ с моей стороны: я [заказчик / исполнитель / покупатель]. Без воды выпиши с номерами пунктов или позиций: 1) где я могу потерять деньги (штрафы, пени, скрытые доплаты, привязка к курсу, автопродление); 2) скользкие места по срокам, приёмке, гарантии и расторжению; 3) чего не хватает до подписи; 4) три вопроса второй стороне. Если текст нечитаем или цифры не сходятся, напиши прямо и не додумывай.</div>
-      <button type="button" class="btn copy-btn" data-copy="prompt-contracts">СКОПИРОВАТЬ ПРОМПТ</button>
-      <p class="note">Найденные пункты проверь глазами в оригинале. На крупную сделку покажи бумагу юристу. <a href="https://t.me/sanchebas_ai/44" target="_blank" rel="noopener">Разбор в канале →</a></p>
-    </div>
-
-    <div class="step">
-      <h2>2. СМЕТА, ПРАЙС ИЛИ ТАБЛИЦА</h2>
-      <p>Прикрепи исходник XLSX, XLS или CSV через «+» и выбери в скобках свой тип файла.</p>
-      <div class="prompt-box" id="prompt-tables">Проверь [смету / прайс / расчёт] из файла. Пересчитай суммы по строкам и общий итог: проверь количество × цену, скидки, НДС, округления. Найди пропуски, дубли, странные значения и несостыковки с итогами в файле. Выведи таблицу: строка, что не сходится, число из файла, твой пересчёт, разница, лист или ячейка. Отдельно перечисли, каких данных не хватает. Если формулу или цифры нельзя надёжно прочитать, напиши прямо, не додумывай. Исходник не правь.</div>
-      <button type="button" class="btn copy-btn" data-copy="prompt-tables">СКОПИРОВАТЬ ПРОМПТ</button>
-      <p class="note">Спорные строки сверь с исходником, НДС и округлениями. <a href="https://t.me/sanchebas_ai/45" target="_blank" rel="noopener">Разбор в канале →</a></p>
-    </div>
-
-    <div class="step">
-      <h2>3. АВТОСЕРВИС И СМЕТА НА РЕМОНТ</h2>
-      <p>Прикрепи файл или ровное фото распечатки (длинный лист сними по частям) и отправь промпт.</p>
-      <div class="prompt-box" id="prompt-repair">Разбери документ (заказ-наряд из автосервиса или смету на ремонт). Сначала посмотри, что уже есть внутри. Если данных не хватает (с чем я пришёл, жалобы, пробег, что именно ремонтируем), задай до 5 коротких вопросов, дождись ответов и потом разбирай. Дай 4 блока: 1) перевод непонятных работ на простой язык; 2) что срочно (безопасность и риск поломки), а что допы и профилактика, которые можно отложить; 3) повторы, смежные работы, посчитанные дважды, и строки вроде «расходников»; 4) четыре спокойных вопроса мастеру и список запчастей или материалов, чьи цены стоит проверить. Если текст смазан или цифру не видно, скажи прямо и не додумывай.</div>
-      <button type="button" class="btn copy-btn" data-copy="prompt-repair">СКОПИРОВАТЬ ПРОМПТ</button>
-      <p class="note">Перед разговором с мастером сверь цифры с оригиналом — по мелкому фото чат может ошибиться. <a href="https://t.me/sanchebas_ai/46" target="_blank" rel="noopener">Разбор в канале →</a></p>
-    </div>
-
-    <div class="step">
-      <h2>4. ДЕЛОВЫЕ ПИСЬМА, ОТВЕТЫ И КП</h2>
-      <p>Скинь сырые факты как есть (хоть голосом) и, если есть, своё старое письмо как образец.</p>
-      <div class="prompt-box" id="prompt-texts">Собери рабочий текст по моим заметкам (письмо, ответ клиенту или КП) в спокойном деловом стиле, без ролей из общих настроек. Если не хватает данных (кому адресовано, на «ты» или «вы», цель, сроки, суммы), сначала задай короткие уточняющие вопросы, дождись ответов и потом пиши. Сразу переходи к сути, без дежурных вступлений, воды и пафоса. Запрещены штампы вроде «надеюсь, у вас всё хорошо», «комплексное решение», «стоит отметить», длинные тире и лишние восклицания. Ничего не выдумывай: бери только мои факты. Если есть мой пример, держись моей манеры.</div>
-      <button type="button" class="btn copy-btn" data-copy="prompt-texts">СКОПИРОВАТЬ ПРОМПТ</button>
-      <p class="note">Прочитай готовый текст вслух, выкинь лишний заход и сверь цифры. <a href="https://t.me/sanchebas_ai/47" target="_blank" rel="noopener">Разбор в канале →</a></p>
-    </div>
-
-    <div class="step">
-      <h2>5. КАРТИНКИ ДЛЯ ДЕЛА (2 ФОТО СРАЗУ)</h2>
-      <p>Прикрепи два фото: сначала удачный образец подачи, вторым — свой товар. Запускай промпт.</p>
-      <div class="prompt-box" id="prompt-images">Перенеси свет, фон и подачу с первого фото на мой товар со второго фото. Мой товар оставь как на оригинале: форму, цвет, пропорции, логотип и надписи не меняй. Оставь чистое поле сверху или сбоку под заголовок, без лишнего текста на картинке. Убери случайный мусор на фоне. Формат квадратный.</div>
-      <button type="button" class="btn copy-btn" data-copy="prompt-images">СКОПИРОВАТЬ ПРОМПТ</button>
-      <p class="note">После генерации проверь цифры, логотип и надписи на товаре. <a href="https://t.me/sanchebas_ai/49" target="_blank" rel="noopener">Разбор в канале →</a></p>
-    </div>
-
-    <div class="step">
-      <h2>6. РЕЖИМ КРИТИКА (СПОР БЕЗ ПОДДАКИВАНИЯ)</h2>
-      <p>Открой новый или Временный чат, опиши план как чужую идею и кидай промпт.</p>
-      <div class="prompt-box" id="prompt-critic">Разбери эту идею или покупку как въедливый скептик, без лести, дежурных похвал и ролей из общих настроек. Сначала коротко назови, в чём здесь реальный плюс, чтобы спор был честным. Потом по пунктам: 1) три главные причины, почему затея провалится или выйдет в минус; 2) скрытые расходы и слепые зоны, о которых я забыл; 3) что обязательно проверить до оплаты или старта, а какие минусы терпимы. Если не хватает данных, сначала задай короткие уточняющие вопросы. Свои цифры и факты не выдумывай.</div>
-      <button type="button" class="btn copy-btn" data-copy="prompt-critic">СКОПИРОВАТЬ ПРОМПТ</button>
-      <p class="note">В споре чат любит сгущать краски — проверяй его доводы и цены по реальному рынку. <a href="https://t.me/sanchebas_ai/50" target="_blank" rel="noopener">Разбор в канале →</a></p>
-    </div>
-
-    <div class="step done">
-      <h2>ГОТОВО!</h2>
-      <a class="btn" href="https://t.me/sanchebas_ai" target="_blank" rel="noopener">Telegram: @sanchebas_ai</a>
-    </div>
-  </section>
-</main>
 <script>
-  const tabs = [...document.querySelectorAll('.tabs button')];
-  const titles = { android: 'ChatGPT на Android', iphone: 'ChatGPT на iPhone', pay: 'Оплата ChatGPT Plus', valera: 'Свой Валера в ChatGPT', prompts: 'Шпаргалка промптов недели' };
-  function show(tab) {
-    tabs.forEach(b => {
-      const active = b.dataset.os === tab;
-      b.setAttribute('aria-selected', active);
-      b.tabIndex = active ? 0 : -1;
-      document.getElementById(b.dataset.os).hidden = !active;
-    });
-    document.getElementById('title').textContent = titles[tab];
+(function() {
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+  if (isAndroid) {
+    var tileInstall = document.getElementById('tile-install');
+    var tileInstallPath = document.getElementById('tile-install-path');
+    if (tileInstall) tileInstall.setAttribute('href', './guide/#android');
+    if (tileInstallPath) tileInstallPath.textContent = '/guide#android';
   }
-  tabs.forEach((b, index) => {
-    b.addEventListener('click', () => {
-      show(b.dataset.os);
-      history.replaceState(null, '', '#' + b.dataset.os);
-    });
-    b.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
+
+  var ref = new URLSearchParams(location.search).get('r') || 'direct';
+  var activeTgCleanup = null;
+  document.querySelectorAll('.js-tg-link').forEach(function(link) {
+    link.addEventListener('click', function(event) {
+      if (typeof window.ym === 'function') {
+        window.ym(114333893, 'reachGoal', 'tg_click', { ref: ref });
+      }
+      if (!isMobile) return;
       event.preventDefault();
-      tabs[next].focus();
-      tabs[next].click();
+      if (activeTgCleanup) activeTgCleanup();
+      var webUrl = link.href;
+      var left = false;
+      var timer = null;
+      var cleanup = function() {
+        if (timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        document.removeEventListener('visibilitychange', onVisibility);
+        window.removeEventListener('pagehide', onPageHide);
+        if (activeTgCleanup === cleanup) activeTgCleanup = null;
+      };
+      var onVisibility = function() {
+        if (document.hidden) {
+          left = true;
+          cleanup();
+        }
+      };
+      var onPageHide = function() {
+        left = true;
+        cleanup();
+      };
+      activeTgCleanup = cleanup;
+      document.addEventListener('visibilitychange', onVisibility);
+      window.addEventListener('pagehide', onPageHide);
+      timer = setTimeout(function() {
+        var shouldFallback = !left && !document.hidden;
+        cleanup();
+        if (shouldFallback) location.href = webUrl;
+      }, 800);
+      location.href = 'tg://resolve?domain=sanchebas_ai';
     });
   });
-  document.querySelectorAll('.copy-btn').forEach(btn => {
-    const label = btn.textContent;
-    let timer;
-    btn.addEventListener('click', () => {
-      const source = document.getElementById(btn.dataset.copy);
-      if (!source) return;
-      const text = source.textContent.trim();
-      const done = () => {
-        btn.textContent = 'СКОПИРОВАНО!';
-        btn.classList.add('copied');
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          btn.textContent = label;
-          btn.classList.remove('copied');
+
+  var copyBtn = document.getElementById('copy-handle');
+  if (copyBtn) {
+    var label = copyBtn.querySelector('span');
+    var defaultText = label ? label.textContent : '';
+    var copyTimer;
+    copyBtn.addEventListener('click', function() {
+      var value = copyBtn.getAttribute('data-copy');
+      if (!value) return;
+      var done = function() {
+        if (label) label.textContent = 'Скопировано: ' + value;
+        copyBtn.classList.add('is-copied');
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function() {
+          if (label) label.textContent = defaultText;
+          copyBtn.classList.remove('is-copied');
         }, 2000);
       };
-      const fallback = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
+      var fallback = function() {
+        var prevFocus = document.activeElement;
+        var ta = document.createElement('textarea');
+        ta.value = value;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
@@ -686,17 +1110,46 @@
           if (document.execCommand('copy')) done();
         } finally {
           ta.remove();
+          if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') {
+            prevFocus.focus({ preventScroll: true });
+          }
         }
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
+        navigator.clipboard.writeText(value).then(done, fallback);
       } else {
         fallback();
       }
     });
-  });
-  const h = location.hash.slice(1);
-  show(tabs.some(b => b.dataset.os === h) ? h : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iphone' : 'android'));
+  }
+
+  function formatSpaced(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  if (typeof window.fetch === 'function') {
+    fetch('./stats.json', { cache: 'no-cache' })
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(data) {
+        if (!data || typeof data !== 'object') return;
+        var subs = Number(data.tg_subscribers);
+        if (Number.isFinite(subs) && subs >= 100) {
+          var roundedSubs = formatSpaced(Math.floor(subs / 100) * 100) + '+';
+          document.querySelectorAll('[data-metric="tg-subs"]').forEach(function(el) {
+            el.textContent = roundedSubs;
+          });
+        }
+        var views = Number(data.reels_views);
+        if (Number.isFinite(views) && views >= 1000000) {
+          var roundedViews = Math.floor(views / 1000000) + 'M+';
+          document.querySelectorAll('[data-metric="reels-views"]').forEach(function(el) {
+            el.textContent = roundedViews;
+          });
+        }
+      })
+      .catch(function() {});
+  }
+})();
 </script>
 </body>
 </html>
