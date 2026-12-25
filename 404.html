@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<noscript><meta http-equiv="refresh" content="0; url=https://sanchebas.com/" /></noscript>
+<link rel="canonical" href="https://sanchebas.com/" />
+<title>Переходим на sanchebas.com</title>
+<script>
+(function () {
+  var path = window.location.pathname
+    .replace(/^\/sanchebas(?=\/|$)/i, '')
+    .replace(/\/index\.html$/i, '/')
+    .replace(/^\/+/, '/');
+  if (!path || path.charAt(0) !== '/') path = '/' + path;
+  window.location.replace('https://sanchebas.com' + path + window.location.search + window.location.hash);
+})();
+</script>
+</head>
+<body>
+<p>Сайт переехал на <a href="https://sanchebas.com/">sanchebas.com</a>.</p>
+</body>
+</html>
